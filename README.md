@@ -6,7 +6,7 @@ A static website (in Italian) on the history of the Taranto steelworks, from the
 
 - a map of the plant in 2D and 3D, with building and stack heights measured by the Ministry of the Environment's LiDAR survey;
 - an event-driven timeline: each year with events gets the same space, long quiet periods are compressed;
-- yearly data (workplace deaths, PM10 in the air, declared emissions, steel output), aligned with the timeline;
+- yearly data (workplace deaths, PM10 in the air, declared emissions, steel output, public money paid out), aligned with the timeline;
 - health data shown on the areas they refer to;
 - a methods page (`methods.html`) listing every source.
 
@@ -30,7 +30,7 @@ then open <http://localhost:8000/>. Opening `index.html` directly from disk also
 | `methods.html` | methods and sources page |
 | `events.js` | events, health periods and steel production, written by hand with sources |
 | `work-deaths.js` | workplace deaths since 2003, generated from `sources/work_deaths_check.json` |
-| `map-data.js`, `heights.json`, `plants.js`, `reliefs.js`, `port.js`, `conveyors.js`, `air.js`, `emissions.js` | generated data |
+| `map-data.js`, `heights.json`, `plants.js`, `reliefs.js`, `port.js`, `conveyors.js`, `air.js`, `emissions.js`, `costs.js` | generated data |
 | `build_*.py` | data generators |
 | `osm*.json` | OpenStreetMap extracts used by the generators |
 | `sources/` | curated source data (CSV with source and page for every value) and method notes |

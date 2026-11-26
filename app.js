@@ -202,6 +202,7 @@ map.on('load', () => {
     el.addEventListener('click', () => {
       const first = document.querySelector(`.period[data-area="${area}"]`);
       if (!first) return;
+      selectTab('history');
       showPanel(true);
       first.scrollIntoView({ block: 'nearest', behavior: reducedMotion ? 'auto' : 'smooth' });
       document.querySelectorAll(`.period[data-area="${area}"]`).forEach(x => { x.classList.remove('flash'); void x.offsetWidth; x.classList.add('flash'); });
@@ -477,6 +478,11 @@ const ROWS = [
   { name: 'Polveri emesse', values: EMISSIONS.pm10.values, fmt: v => num(v, 0) + ' t' },
   { name: 'Diossine emesse', values: EMISSIONS.dioxins.values, fmt: v => num(v) + ' g TEQ' },
   { name: 'Acciaio prodotto', values: Object.fromEntries(PRODUCTION.filter(p => p[1] > 0)), fmt: v => num(v) + ' Mt' },
+  { name: 'Soldi pubblici', total: `in tutto ${num(COSTS.net_paid / 1e9, 2)} mld €`,
+    detail: 'Prestiti, capitale e garanzie dello Stato e di Invitalia, al netto dei rimborsi. Esclusi gli importi solo stanziati e i fondi sequestrati ai Riva',
+    values: COSTS.paid, fmt: v => num(v) + ' mln €',
+    empty: a => COSTS.repaid[a] ? `${num(COSTS.repaid[a])} mln € restituiti` : a >= 2015 ? 'nessun versamento' : 'nessun dato',
+    note: a => COSTS.spread.includes(a) ? `, versati tra il ${a} e il ${a + 1}` : '' },
 ];
 // the two PM10 stations on the same scale, to compare them
 const MAX_PM10 = Math.max(...Object.values(ROWS[1].values), ...Object.values(ROWS[2].values));
@@ -510,6 +516,45 @@ function deathNames(y) {
   return deaths.length ? `<ul class="names">${deaths.map(m => `<li><strong>${esc(m.name)}</strong>${m.age ? ', ' + m.age + ' anni' : ''}, ${esc(m.date)}${m.contractor ? ', ditta esterna' : ''}. ${esc(m.circumstances)}${sourcesHtml(m.sources)}</li>`).join('')}</ul>${sourcesHtml([WORK_DEATHS_SOURCE])}` : '';
 }
 
+const COST_KINDS = { paid: 'versati', repaid: 'restituiti allo Stato', authorized: 'stanziati per legge',
+  other_public: 'versati da una società dello Stato', private: 'prestiti bancari', riva: 'fondi sequestrati ai Riva, non pubblici' };
+function money(v, currency) {
+  const a = Math.abs(v);
+  if (currency === 'ITL') return (a / 1e9).toLocaleString('it', { useGrouping: 'always', maximumFractionDigits: 0 }) + ' miliardi di lire';
+  return a >= 1e9 ? num(a / 1e9, 2) + ' miliardi di €' : num(a / 1e6, 1) + ' milioni di €';
+}
+function costItems(y) {
+  const items = COSTS.items.filter(i => i.from === y);
+  $('#tab-costs .count').textContent = items.length || '';
+  if (!items.length) return `<p class="empty">Nessun importo in elenco per il ${y}.</p>`;
+  const paid = COSTS.paid[y], repaid = COSTS.repaid[y];
+  const sum = paid ? `<p class="cost-sum"><span class="value">${num(paid)} milioni di €</span> versati dalle casse pubbliche ${COSTS.spread.includes(y) ? `tra il ${y} e il ${y + 1}` : `nel ${y}`}</p>`
+    : repaid ? `<p class="cost-sum"><span class="value">${num(repaid)} milioni di €</span> restituiti allo Stato nel ${y}</p>` : '';
+  return sum + `<ul class="costs">${items.map(i => {
+    const kind = i.tier === 'history' ? (i.amount < 0 ? "incassati dall'IRI" : 'gestione pubblica') : COST_KINDS[i.tier];
+    return `<li data-tier="${i.tier}"><span class="amount">${money(i.amount, i.currency)}</span> <span class="kind">${kind}</span>
+      <div>${esc(i.label)}${i.to > i.from ? ` (${i.from}–${i.to})` : ''}.</div>${sourcesHtml(i.sources)}</li>`;
+  }).join('')}</ul>`;
+}
+
+const TABS = ['history', 'costs'];
+function selectTab(name, focus = false) {
+  for (const t of TABS) {
+    const tab = $(`#tab-${t}`), on = t === name;
+    tab.setAttribute('aria-selected', on);
+    tab.tabIndex = on ? 0 : -1;
+    $(`#pane-${t}`).hidden = !on;
+    if (on && focus) tab.focus();
+  }
+}
+for (const t of TABS) $(`#tab-${t}`).addEventListener('click', () => selectTab(t));
+$('.tabs').addEventListener('keydown', e => {
+  const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+  if (!step) return;
+  const i = TABS.findIndex(t => $(`#tab-${t}`).getAttribute('aria-selected') === 'true');
+  selectTab(TABS[(i + step + TABS.length) % TABS.length], true);
+});
+
 function lastBefore(y) {
   const e = EVENTS.filter(e => e.year < y).pop();
   return `<p class="empty">Nessun evento in elenco per il ${y}.${e ? ` L'ultimo prima: ${esc(e.date)}, «${esc(e.title)}».` : ''}</p>`;
@@ -535,6 +580,7 @@ function show(y) {
   $('#periods-title').hidden = !per.length;
 
   $('#deaths').innerHTML = deathNames(y);
+  $('#costs').innerHTML = costItems(y);
   updateData(y);
 
   updateMap(y, ev);
@@ -597,6 +643,7 @@ for (const y of eventYears) {
     e.stopPropagation();
     hidePreview();
     show(y);
+    selectTab('history');
     showPanel(true);
     const art = document.querySelector('.event');
     art.scrollIntoView({ block: 'nearest', behavior: reducedMotion ? 'auto' : 'smooth' });

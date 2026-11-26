@@ -34,6 +34,7 @@ def main():
             run(s)
     else:
         print('-- no LiDAR tiles in sources/lidar/: heights, conveyors, reliefs and port left unchanged')
+    run('build_costs.py')
     if a.air_archive:
         run('build_air.py', a.air_archive)
     else:

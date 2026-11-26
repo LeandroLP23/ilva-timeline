@@ -405,3 +405,7 @@ Research in `sources/production/`, `sources/air-extra/`, `sources/emissions-extr
 
 ### Open yard piles (19/11/2026)
 - The OSM yards zone is 56.6 ha; the dome footprints cover 25.1 ha. Outside the domes the 2008–2010 DTM shows 12.7 ha of piles (95th percentile 14.1 m), previously not drawn. Now shown as yard 'open' for 1965–2026 with the 2008–2010 shape. Whether these piles still exist after the domes (2020–2022) is not verified: TO VERIFY with recent imagery or ISPRA reports.
+
+### Public cost (26/11/2026)
+
+Table of every public amount with source and page in `sources/costs/costs.csv`; method, tiers, totals and open questions in `sources/costs/costs.md`; research reports in `sources/costs/reports/`. Headline: about 2,238 M EUR of taxpayer money paid out net of repayments (2015-2026), plus about 1,501 M authorised without confirmed spending. Riva money and the state era (in lire) are kept apart.

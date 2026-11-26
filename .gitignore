@@ -19,3 +19,4 @@ sources/production/*
 drafts/
 sources/port-extra/*
 !sources/port-extra/port_extra.md
+sources/costs/raw/

@@ -46,6 +46,7 @@
       Emissioni: dichiarate dal gestore al <a href="https://industry.eea.europa.eu/industrial-emissions/industrial-site?siteInspireId=IT.CAED%2F741231003.SITE" target="_blank" rel="noopener">registro europeo E-PRTR</a>; per le diossine 2002–2006, ai registri INES ed EPER.
       Morti sul lavoro: 1961–1964 R. Nistri (2009); dal 2003 elenco nominativo verificato sulle cronache.
       Acciaio: piani Finsider e archivi IRI (1966–1994), dati ILVA, relazioni del Ministero dell’Ambiente, dell’ISPRA e della Commissione europea (dal 2005).
+      Soldi pubblici: prestiti dello Stato, capitale, finanziamenti e garanzie di Invitalia, al netto dei rimborsi, da leggi, relazioni della Corte dei conti e rendiconti al Parlamento; il dettaglio di ogni anno è nella scheda «Costi».
       Passa sulle righe per leggere i valori, clicca per scegliere l'anno. <a href="methods.html">Metodo e fonti</a></p>
   </div></div>
 </header>
@@ -81,11 +82,21 @@
 
 <aside id="panel">
   <p id="phase" aria-live="polite"></p>
-  <div id="events"></div>
-  <h2 id="periods-title">Salute e ambiente in questo periodo</h2>
-  <div id="periods"></div>
-  <h2 id="deaths-title">Morti sul lavoro in quest'anno</h2>
-  <div id="deaths"></div>
+  <div class="tabs" role="tablist" aria-label="Contenuto dell'anno">
+    <button type="button" role="tab" id="tab-history" aria-controls="pane-history" aria-selected="true">Storia</button>
+    <button type="button" role="tab" id="tab-costs" aria-controls="pane-costs" aria-selected="false" tabindex="-1">Costi <span class="count"></span></button>
+  </div>
+  <div id="pane-history" role="tabpanel" aria-labelledby="tab-history">
+    <div id="events"></div>
+    <h2 id="periods-title">Salute e ambiente in questo periodo</h2>
+    <div id="periods"></div>
+    <h2 id="deaths-title">Morti sul lavoro in quest'anno</h2>
+    <div id="deaths"></div>
+  </div>
+  <div id="pane-costs" role="tabpanel" aria-labelledby="tab-costs" hidden>
+    <div id="costs"></div>
+    <p class="cost-legend"><strong>Versati</strong>: usciti dalle casse pubbliche. <strong>Stanziati per legge</strong>: tetti di spesa fissati da una legge. <strong>Fondi Riva</strong>: soldi privati sequestrati alla famiglia Riva. <a href="methods.html#costs">Come sono contati</a></p>
+  </div>
 </aside>
 
 <script src="map-data.js"></script>
@@ -96,6 +107,7 @@
 <script src="work-deaths.js"></script>
 <script src="air.js"></script>
 <script src="emissions.js"></script>
+<script src="costs.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
