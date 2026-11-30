@@ -296,7 +296,7 @@ function updateMap(y, ev) {
   if (phase !== 'countryside') present.add('factory');
   if (phase !== 'countryside' && PORT.concessions.features.some(c => c.properties.since <= y)) present.add('concession');
   if (phase === 'active' && (y < 2020 || present.has('pile'))) present.add('yards');
-  if (y < 2026 && production(y) > 0) present.add('dust').add('smoke');
+  if (y < 2026 && production(y) > 0) { present.add('smoke'); if (openShare(y)) present.add('dust'); }
   document.querySelectorAll('#legend [data-item]').forEach(el => { el.hidden = !el.dataset.item.split(' ').some(t => present.has(t)); });
   vis('countryside', phase === 'countryside');
   vis('grounds', phase !== 'countryside');
@@ -368,6 +368,7 @@ function setView(v) {
 }
 $('#view').addEventListener('click', () => setView(view === 'top' ? '3d' : 'top'));
 
+const openShare = y => y < 2020 ? 1 : y < 2022 ? COAL_SHARE : 0;
 function production(y) {
   const p = PRODUCTION;
   if (y <= p[0][0]) return 0;
@@ -385,16 +386,19 @@ const grain = (() => {
   g.fillStyle = r; g.fillRect(0, 0, 64, 64);
   return c;
 })();
-const [PX, PY] = centroid(zoneGeo('yards'));
+const YARDS_AT = centroid(zoneGeo('yards'));
+// the coal yard stays open two years longer than the ore yard: centre and share of its piles, from the LiDAR relief
+const COAL_AT = [17.2185, 40.4994], COAL_SHARE = 0.54;
+let [PX, PY] = YARDS_AT;
 const MLAT = 1 / 111320, MLON = 1 / (111320 * Math.cos(40.49 * Math.PI / 180));
-let particles = [], intensity = 0;
+let particles = [], intensity = 0, dustOpen = 1;
 
 function animateDust() {
   const dpr = devicePixelRatio || 1, w = canvas.clientWidth, h = canvas.clientHeight;
   if (canvas.width !== w * dpr) { canvas.width = w * dpr; canvas.height = h * dpr; }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, w, h);
-  const count = Math.round(intensity * 260);
+  const count = Math.round(intensity * dustOpen * 260);
   while (particles.length < count) particles.push({ t: Math.random(), dx: Math.random() * 400 - 200, dy: Math.random() * 300 - 150 });
   particles.length = count;
   const scale = 2 ** (map.getZoom() - 14);
@@ -584,7 +588,10 @@ function show(y) {
   updateData(y);
 
   updateMap(y, ev);
-  intensity = y >= 2026 ? 0 : production(y) / 10 * (y >= 2020 ? 0.35 : 1);
+  intensity = y >= 2026 ? 0 : production(y) / 10;
+  // dust rises only from a yard still open: ore until 2019, coal until 2021
+  dustOpen = openShare(y);
+  [PX, PY] = y < 2020 ? YARDS_AT : COAL_AT;
   if (reducedMotion) map.triggerRepaint();
 
   // timeline
