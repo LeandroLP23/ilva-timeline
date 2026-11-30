@@ -478,10 +478,10 @@ const ROWS = [
   { name: 'Polveri emesse', values: EMISSIONS.pm10.values, fmt: v => num(v, 0) + ' t' },
   { name: 'Diossine emesse', values: EMISSIONS.dioxins.values, fmt: v => num(v) + ' g TEQ' },
   { name: 'Acciaio prodotto', values: Object.fromEntries(PRODUCTION.filter(p => p[1] > 0)), fmt: v => num(v) + ' Mt' },
-  { name: 'Soldi pubblici', total: `in tutto ${num(COSTS.net_paid / 1e9, 2)} mld €`,
-    detail: 'Prestiti, capitale e garanzie dello Stato e di Invitalia, al netto dei rimborsi. Esclusi gli importi solo stanziati e i fondi sequestrati ai Riva',
+  { name: 'Soldi pubblici', total: `in tutto ${num(COSTS.total_paid / 1e9, 2)} mld €`,
+    detail: 'Prestiti, capitale e garanzie dello Stato e di Invitalia, senza i prestiti già restituiti, gli importi solo stanziati e i fondi sequestrati ai Riva',
     values: COSTS.paid, fmt: v => num(v) + ' mln €',
-    empty: a => COSTS.repaid[a] ? `${num(COSTS.repaid[a])} mln € restituiti` : a >= 2015 ? 'nessun versamento' : 'nessun dato',
+    empty: a => COSTS.repaid[a] ? `${num(COSTS.repaid[a])} mln € restituiti` : 'nessun dato',
     note: a => COSTS.spread.includes(a) ? `, versati tra il ${a} e il ${a + 1}` : '' },
 ];
 // the two PM10 stations on the same scale, to compare them
@@ -517,7 +517,7 @@ function deathNames(y) {
 }
 
 const COST_KINDS = { paid: 'versati', repaid: 'restituiti allo Stato', authorized: 'stanziati per legge',
-  other_public: 'versati da una società dello Stato', private: 'prestiti bancari', riva: 'fondi sequestrati ai Riva, non pubblici' };
+  area: 'area di Taranto', other_public: 'versati da una società dello Stato', private: 'prestiti bancari', riva: 'fondi sequestrati ai Riva, non pubblici' };
 function money(v, currency) {
   const a = Math.abs(v);
   if (currency === 'ITL') return (a / 1e9).toLocaleString('it', { useGrouping: 'always', maximumFractionDigits: 0 }) + ' miliardi di lire';

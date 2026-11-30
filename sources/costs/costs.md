@@ -8,26 +8,33 @@ Amounts are never summed across tiers.
 
 | Tier | Meaning | In the headline total |
 |---|---|---|
-| `paid` | taxpayer money paid out, confirmed by a primary source | yes |
-| `repaid` | money that came back to the State (negative) | yes |
-| `authorized` | ceilings set by law, spending not confirmed | shown separately |
-| `other_public` | Fintecna's 156 M settlement of state-era liabilities | shown separately |
-| `private` | bank loans with a State guarantee that was never called | no |
-| `riva` | money seized from the Riva family (patrimonio destinato) and its uses | no, shown as its own story |
-| `history` | state-owned era 1960-1995, in lire | no, never converted |
-| `estimate` | model estimates (SVIMEZ GDP loss) | never |
+| `paid` | taxpayer money paid out; the 2024 bridge loan rests on the government's statement, without a payment date | yes |
+| `repaid` | loans lent and returned (236 M); their payment is not in `paid` | shown, not subtracted |
+| `authorized` | amounts set by law or decree, payment not documented | no |
+| `area` | clean-up commissioner: the whole Taranto area, not the plant | no |
+| `other_public` | Fintecna's 156 M settlement of state-era liabilities | no |
+| `private` | bank loans with a State guarantee; no call of the guarantee was found | no |
+| `riva` | money seized from the Riva family and its uses | no |
+| `history` | state-owned era, in lire, never converted | no |
+| `unconfirmed` | source too weak, or the law does not name Ilva | not on the site |
+| `estimate` | model estimates (SVIMEZ GDP loss) | not on the site |
 
 ## Totals from `costs.csv`
 
-- **Paid, net of repayments, 2015-2026: about 2,238 M EUR.**
-  - loans 1,235 M (300 M of 2015 still owed; 266 M of 2016-17 of which 236 M repaid; 320 M bridge loan 2024; 200 M 2025; 149 M 2026);
-  - Invitalia 1,194 M (400 M equity written off; 680 M shareholder loan, claim in the insolvency; 75.3 M guarantees called; 35 M Dri d'Italia; 3.4 M arbitration);
-  - clean-up commissioner 45.5 M paid to Dec 2018.
-- **Authorized, spending not confirmed: about 1,501 M EUR** (workers 735 M, clean-up 391 M, loans 341 M, damages 21 M, suppliers 13 M).
-- **Riva money:** 1,157 M received in 2017-18; 400 M passed to AdI for operations (2024-25); at least 312 M spent on clean-up; 58 M left at 30/06/2026.
-- **State era:** EU-authorised aid of 4,790 bn lire for the ILVA liquidation (1994); final liquidation deficit of 6,800 bn lire borne by IRI; sale to Riva for 1,460 bn lire fixed price.
+- **Paid, 2015-2026: 2,013.7 M EUR**: loans 820 M (300 in 2015, 320 in 2024, 200 in 2025); Invitalia 1,193.7 M (400 equity, 35 Dri d'Italia, 680 shareholder loan, 75.3 guarantees called, 3.4 arbitration).
+- **Lent and returned:** 236 M (2017-18).
+- **Authorized, payment not documented:** 1,039.1 M, including amounts for 2027 and later.
+- **Riva money:** 1,157 M received; 400 M passed to AdI for operations; at least 312 M spent on clean-up; 58 M left at 30/06/2026.
 
-By year (paid and repaid rows with a single year): 2015 +300 · 2017 −216 · 2018 −20 · 2021 +400 · 2022 +35 · 2023 +680 · 2024 +395 · 2025 +200 · 2026 +152 (M EUR).
+## Corrections (30/11/2026)
+
+The first version (26/11/2026) gave 2,238.1 M and said every figure was confirmed by an official source. It was not. DVNS checked the table independently (PR #913) and found 2,010.3 M. Differences:
+
+- 266 M paid in 2016-17: only in a press release copied on a union site, now `unconfirmed` (with the 236 M repaid, −30.0 M);
+- 149 M of 2026: granted by decree, arrival known from the press only, now `authorized`;
+- clean-up commissioner, 45.5 M: area-wide, now `area`;
+- arbitration interest, 3.4 M: kept, because Invitalia's 2025 report (p. 95) says it was paid in January 2026. DVNS excludes it; this is the whole remaining difference;
+- generic short-time work for strategic firms: the laws do not name Ilva, now `unconfirmed`.
 
 ## Rules
 
@@ -44,7 +51,7 @@ No institution publishes a total. The government (MIMIT, Camera 24/01/2025) list
 
 | Who | Total | Why it differs from ours |
 |---|---|---|
-| Il Foglio, 15/11/2026 | 2,779 M | unsourced; close to our paid total plus some ceilings |
+| Il Foglio, 15/11/2026 | 2,779 M | unsourced |
 | L'Espresso, 29/01/2026 | 2,850 M direct; 3,850 M with guaranteed and bridge loans | counts the 400 M bank loans as cost |
 | Il Sole 24 Ore, 20/01/2026 | 3,600 M | includes a ≥750 M CIG estimate |
 | Milano Finanza, 28/06/2024 | ~40,000 M | mixes GDP loss and ceilings |
