@@ -408,4 +408,4 @@ Research in `sources/production/`, `sources/air-extra/`, `sources/emissions-extr
 
 ### Public cost (26/11/2026)
 
-Table of every public amount with source and page in `sources/costs/costs.csv`; method, tiers, totals and open questions in `sources/costs/costs.md`; research reports in `sources/costs/reports/`. Headline: 2,013.7 M EUR of taxpayer money paid out (2015-2026), plus 1,039.1 M authorised without documented payment; corrected on 30/11/2026 after the DVNS check. Riva money and the state era (in lire) are kept apart.
+Table of every public amount with source and page in `sources/costs/costs.csv`; method, tiers, totals and open questions in `sources/costs/costs.md`; research reports in `sources/costs/reports/`. Headline: 2,279.7 M EUR of taxpayer money paid out (2015-2026), gross of 236 M returned in 2017-18, plus 1,039.1 M authorised without documented payment; corrected on 30/11/2026 after the DVNS check. Riva money and the state era (in lire) are kept apart.
