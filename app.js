@@ -481,7 +481,7 @@ const ROWS = [
   { name: 'Soldi pubblici', total: `in tutto ${num(COSTS.total_paid / 1e9, 2)} mld €`,
     detail: 'Prestiti, capitale e garanzie dello Stato e di Invitalia, senza i prestiti già restituiti, gli importi solo stanziati e i fondi sequestrati ai Riva',
     values: COSTS.paid, fmt: v => num(v) + ' mln €',
-    empty: a => COSTS.repaid[a] ? `${num(COSTS.repaid[a])} mln € restituiti` : 'nessun dato',
+    empty: a => COSTS.repaid[a] ? `${num(COSTS.repaid[a])} mln € restituiti` : COSTS.lent[a] ? `${num(COSTS.lent[a])} mln € prestati` : 'nessun dato',
     note: a => COSTS.spread.includes(a) ? `, versati tra il ${a} e il ${a + 1}` : '' },
 ];
 // the two PM10 stations on the same scale, to compare them
@@ -516,7 +516,7 @@ function deathNames(y) {
   return deaths.length ? `<ul class="names">${deaths.map(m => `<li><strong>${esc(m.name)}</strong>${m.age ? ', ' + m.age + ' anni' : ''}, ${esc(m.date)}${m.contractor ? ', ditta esterna' : ''}. ${esc(m.circumstances)}${sourcesHtml(m.sources)}</li>`).join('')}</ul>${sourcesHtml([WORK_DEATHS_SOURCE])}` : '';
 }
 
-const COST_KINDS = { paid: 'versati', repaid: 'restituiti allo Stato', authorized: 'stanziati per legge',
+const COST_KINDS = { paid: 'versati', lent: 'prestati', repaid: 'restituiti allo Stato', authorized: 'stanziati per legge',
   area: 'area di Taranto', other_public: 'versati da una società dello Stato', private: 'prestiti bancari', riva: 'fondi sequestrati ai Riva, non pubblici' };
 function money(v, currency) {
   const a = Math.abs(v);

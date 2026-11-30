@@ -9,7 +9,8 @@ Amounts are never summed across tiers.
 | Tier | Meaning | In the headline total |
 |---|---|---|
 | `paid` | taxpayer money paid out; the 2024 bridge loan rests on the government's statement, without a payment date | yes |
-| `repaid` | loans lent and returned (236 M); their payment is not in `paid` | shown, not subtracted |
+| `lent` | the 266 M lent in 2016 for the environmental plan | shown, not added |
+| `repaid` | the 236 M of it returned in 2017-18 | shown, not subtracted |
 | `authorized` | amounts set by law or decree, payment not documented | no |
 | `area` | clean-up commissioner: the whole Taranto area, not the plant | no |
 | `other_public` | Fintecna's 156 M settlement of state-era liabilities | no |
@@ -22,7 +23,7 @@ Amounts are never summed across tiers.
 ## Totals from `costs.csv`
 
 - **Paid, 2015-2026: 2,013.7 M EUR**: loans 820 M (300 in 2015, 320 in 2024, 200 in 2025); Invitalia 1,193.7 M (400 equity, 35 Dri d'Italia, 680 shareholder loan, 75.3 guarantees called, 3.4 arbitration).
-- **Lent and returned:** 236 M (2017-18).
+- **Lent:** about 266 M (2016), of which 236 M returned (2017-18).
 - **Authorized, payment not documented:** 1,039.1 M, including amounts for 2027 and later.
 - **Riva money:** 1,157 M received; 400 M passed to AdI for operations; at least 312 M spent on clean-up; 58 M left at 30/06/2026.
 
@@ -30,7 +31,7 @@ Amounts are never summed across tiers.
 
 The first version (26/11/2026) gave 2,238.1 M and said every figure was confirmed by an official source. It was not. DVNS checked the table independently (PR #913) and found 2,010.3 M. Differences:
 
-- 266 M paid in 2016-17: only in a press release copied on a union site, now `unconfirmed` (with the 236 M repaid, −30.0 M);
+- 266 M lent in 2016 and the 236 M returned: out of the total (−30.0 M). The first correction said the 266 M existed only in a press release copied on a union site: that was wrong, the Corte dei conti documents them (rendiconto 2017, Doc. XIV n. 1 vol. II p. 79);
 - 149 M of 2026: granted by decree, arrival known from the press only, now `authorized`;
 - clean-up commissioner, 45.5 M: area-wide, now `area`;
 - arbitration interest, 3.4 M: kept, because Invitalia's 2025 report (p. 95) says it was paid in January 2026. DVNS excludes it; this is the whole remaining difference;
@@ -59,7 +60,7 @@ No institution publishes a total. The government (MIMIT, Camera 24/01/2025) list
 ## Open questions
 
 1. "300 M with D.L. 83/2012" (government, 24/01/2025): no such loan found; the EU decision lists only the 300 M of Dec 2015. Not in the table.
-2. The 800 M of D.L. 191/2015: 266 M paid (MISE), 236 M repaid; in 2020 the PD records 266 M of "fondi non utilizzati" of the same loan. The 30 M gap is open.
+2. The 800 M of D.L. 191/2015 c. 6-bis: about 266 M paid in 2016 (rendiconto 2017 p. 79), 236 M returned. The other 30 M match what D.L. 243/2016 leaves to Ilva for the families plan, but no document says so. The Corte dei conti (rendiconto 2018, Doc. XIV n. 2 vol. II p. 89, https://documenti.camera.it/_dati/leg18/lavori/documentiparlamentari/indiceetesti/014/002v02_RS/00000006.pdf) also says 534 M were paid in 2018: not counted, because c. 6-bis makes undisbursed loans lapse when the Riva bonds are subscribed (June 2017), 764.8 − 266 is 498.8, and the Corte's tables leave loans out. With the 30 M the total would be 2,043.7 M; with the 534 M too, about 2,578 M.
 3. Payment dates of the 320 M and of the 2026 loans; repayment of the 149 M (due about mid-October 2026).
 4. Whether the ~84 M EU recovery was paid (only inferred from the DPE lists).
 5. Real cost of CIGS: INPS does not publish it by company; only ceilings are in the table.

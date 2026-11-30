@@ -1,14 +1,14 @@
 """costs.js: public money for the ex Ilva, from sources/costs/costs.csv (method in sources/costs/costs.md).
 
-Only `paid` rows feed the headline total. `repaid` rows are loans that were lent and returned: shown, never
-subtracted, because the matching payments are not in `paid`. The other tiers are listed in the year panel only.
+Only `paid` rows feed the headline total. `lent` and `repaid` rows are a loan mostly returned: shown,
+kept out of the total. The other tiers are listed in the year panel only.
 Model estimates are kept out of the site, as for health.
 """
 import csv, json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'sources', 'costs', 'costs.csv')
-SHOWN = ('paid', 'repaid', 'authorized', 'area', 'other_public', 'private', 'riva', 'history')
+SHOWN = ('paid', 'lent', 'repaid', 'authorized', 'area', 'other_public', 'private', 'riva', 'history')
 # tier order inside a year: money that left the State first
 ORDER = {t: i for i, t in enumerate(SHOWN)}
 
@@ -36,6 +36,7 @@ def main():
         'paid': {y: round(v / 1e6, 1) for y, v in sorted(paid.items())},
         'repaid': {y: round(-v / 1e6, 1) for y, v in sorted(repaid.items())},
         'spread': sorted({i['from'] for i in items if i['tier'] == 'paid' and i['to'] == i['from'] + 1}),
+        'lent': {i['from']: round(i['amount'] / 1e6, 1) for i in items if i['tier'] == 'lent'},
         'total_paid': sum(i['amount'] for i in items if i['tier'] == 'paid'),
         'authorized': sum(i['amount'] for i in items if i['tier'] == 'authorized'),
         'items': items,
