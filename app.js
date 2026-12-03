@@ -233,7 +233,7 @@ function updateAreas(y) {
   map.setPaintProperty('city-tint', 'fill-extrusion-color', color);
   return has('plant');
 }
-const YARDS = { ore: 'parco minerale', coal: 'parco del carbone (fossile)', other: 'parco minerario secondario', open: 'parchi non coperti' };
+const YARDS = { ore: 'parco minerale', coal: 'parco del carbone (fossile)', other: 'parco minerario secondario', open: 'parchi fuori dalle coperture primarie' };
 const OSM_KINDS = { industrial: 'Capannone o impianto', shed: 'Capannone', canopy: 'Tettoia', silo: 'Silo', tank: 'Serbatoio' };
 function describe(p, layer) {
   const LIDAR = 'rilievo laser del Ministero dell’Ambiente, 2008–2010';
@@ -250,7 +250,7 @@ function describe(p, layer) {
       return [`Copertura del ${YARDS[p.yard]}`, p.yard === 'other' ? 'costruita tra il 2019 e il 2022'
         : `completata nel ${p.since}; navata di 700 × 254 m, alta 77 m`, p.yard === 'other' ? 'Ricostruzione su base cartografica' : 'Fonte: documentazione VIA, ministero dell\'Ambiente; ISPRA'];
     case 'pile':
-      return p.yard === 'open' ? ['Cumuli dei parchi non coperti', 'materie prime all’aperto, fuori dalle coperture; forma rilevata nel 2008–2010', `Fonte: ${LIDAR}`]
+      return p.yard === 'open' ? ['Cumuli fuori dalle coperture dei parchi primari', `a cielo aperto fino al ${p.until}: dal 2022 sono coperti anche i parchi secondari; forma rilevata nel 2008–2010`, `Fonte: ${LIDAR}; ISPRA, 13° rapporto sui controlli, 2026`]
         : [`Cumuli del ${YARDS[p.yard]}`, `a cielo aperto fino al ${p.until}; forma rilevata nel 2008–2010`, `Fonte: ${LIDAR}`];
     case 'conveyor':
       return ['Nastro trasportatore del porto', `collega le banchine allo stabilimento, a circa ${Math.round(p.h)} m da terra`, `Tracciato: OpenStreetMap; quota: ${LIDAR}`];

@@ -90,7 +90,7 @@ def main():
         p = f['properties']
         if p['kind'] == 'dome' and p['yard'] not in yards:  # the first band is the whole footprint
             yards[p['yard']] = ([tuple(q) for q in f['geometry']['coordinates'][0][:-1]], p['since'])
-    # the yard area beyond the domes: piles that were never covered (OSM yards zone minus the dome footprints)
+    # the yard area beyond the primary domes (OSM yards zone minus the dome footprints)
     geo = open(os.path.join(HERE, 'map-data.js'), encoding='utf-8').read()
     geo = json.loads(geo[geo.index('=') + 1:geo.rindex(';')])
     yard_zone = []
@@ -98,7 +98,8 @@ def main():
         if z['properties']['zone'] == 'yards':
             g = z['geometry']
             yard_zone += [[tuple(q) for q in r[:-1]] for r in ([g['coordinates'][0]] if g['type'] == 'Polygon' else [p[0] for p in g['coordinates']])]
-    OPEN_UNTIL = 2026
+    # ISPRA, 13th inspection report (2026), pp. 14 and 69: the secondary yards are covered too, checked in June 2022
+    OPEN_UNTIL = 2021
 
     def open_yard(lon, lat):
         m = np.zeros(lon.shape, bool)

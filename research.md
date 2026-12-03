@@ -404,7 +404,7 @@ Research in `sources/production/`, `sources/air-extra/`, `sources/emissions-extr
 - **Air:** pre-2005 PM10 not published (ARPA network since 2004). Machiavelli 2013 = 30 µg/m³ added from an ARPA report. Ready but not shown: BaP series 2008–2025 (Machiavelli, Talsano, Alto Adige), dioxin and BaP depositions 2008–2025 (7 sites), PM10 via Orsini 2016–2025, E312 campaigns 2011–2012.
 
 ### Open yard piles (19/11/2026)
-- The OSM yards zone is 56.6 ha; the dome footprints cover 25.1 ha. Outside the domes the 2008–2010 DTM shows 12.7 ha of piles (95th percentile 14.1 m), previously not drawn. Now shown as yard 'open' for 1965–2026 with the 2008–2010 shape. Whether these piles still exist after the domes (2020–2022) is not verified: TO VERIFY with recent imagery or ISPRA reports.
+- The OSM yards zone is 56.6 ha; the dome footprints cover 25.1 ha. Outside the domes the 2008–2010 DTM shows 12.7 ha of piles (95th percentile 14.1 m), previously not drawn. Shown as yard 'open' with the 2008–2010 shape, 1965–2021. [P] ISPRA, 13° Rapporto controlli (March 2026), p. 14: "copertura completa dell'area parchi primari (conclusa) e secondari (conclusa)"; p. 69: covers of parco OMO, AGL Nord and AGL Sud completed, checked by ISPRA on 16-17/06/2022; the slag yard (parco loppa) has only windbreak barriers. Until 3/12/2026 the open piles were drawn up to 2026. Where the slag yard lies on the map is not known, so it is not drawn.
 
 ### Public cost (26/11/2026)
 
